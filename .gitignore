@@ -1,0 +1,93 @@
+
+# ==================================
+# ENVIRONMENT & SECRETS
+# ==================================
+.env
+.env.*
+
+
+# ==================================
+# NODE.JS DEPENDENCIES
+# ==================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# ==================================
+# PYTHON ENVIRONMENT & CACHE
+# ==================================
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ==================================
+# BUILD & GENERATED FILES
+# ==================================
+.next/
+dist/
+build/
+out/
+coverage/
+.turbo/
+*.tsbuildinfo
+
+# ==================================
+# GENERATED DATA & MODEL FILES
+# ==================================
+data/
+storage/
+backups/
+models/
+/models/
+/ai/models/
+infra/osrm/data/
+
+# ==================================
+# TEST GENERATED OUTPUT
+# ==================================
+playwright-report/
+test-results/
+.nyc_output/
+
+# ==================================
+# LOCAL REDIS DATABASE
+# ==================================
+dump.rdb
+*.rdb
+
+# ==================================
+# DOCUMENTATION - EXCLUDE
+# ==================================
+docs/
+README.md
+CLAUDE.md
+RELEASE-NOTES.md
+
+# ==================================
+# PERSONAL / SYSTEM FILES
+# ==================================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+# ==================================
+# ARCHIVES & PDF FILES
+# ==================================
+*.zip
+*.pdf
+
+# ==================================
+# LOCAL TEMPORARY FILES
+# ==================================
+*.tmp
+*.bak
+*.swp

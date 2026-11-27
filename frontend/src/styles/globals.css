@@ -1,0 +1,649 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Two skins, both light (no dark mode):
+ *  - "dash": the company apps (admin, branch, warehouse, support, agent), after the Teal Treasury template:
+ *    cream paper, deep teal ink and buttons, an olive gold accent.
+ *  - "site": the public website, customers and partners, after the Lilac Meadow template:
+ *    a pale lavender page, deep violet buttons, a lilac accent.
+ * The skin is set on <html data-skin="..."> by each area's layout.
+ */
+:root,
+[data-skin="dash"] {
+  --bg: #f5f4ee;
+  --bg-subtle: #efede4;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-hover: #f1f0ea;
+  --border: #e2e0d6;
+  --text: #10292d;
+  --text-muted: #66726f;
+  --accent: #0f3238;
+  --accent-contrast: #ffffff;
+  --focus: #8c7b33;
+  --success: #2f7d57;
+  --warning: #a8640f;
+  --danger: #b3412e;
+  --info: #2b5f8c;
+  --ai: #5b4fb0;
+  --gold: #8c7b33;
+  --lilac: #cdc8f6;
+  --lilac-ink: #1e1a44;
+  --deep: #0c2f35;
+  --deep-ink: #eef2ec;
+  --font-sans: "Inter Tight", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
+}
+[data-skin="site"] {
+  --bg: #f3f3f6;
+  --bg-subtle: #efeefa;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-hover: #f0eff7;
+  --border: #e3e2ea;
+  --text: #16141f;
+  --text-muted: #5c5969;
+  --accent: #25203d;
+  --accent-contrast: #ffffff;
+  --focus: #5f4fb8;
+  --success: #2f7d57;
+  --warning: #a8640f;
+  --danger: #b4234a;
+  --info: #3762c4;
+  --ai: #5f4fb8;
+  --gold: #5f4fb8;
+  --lilac: #d6cfff;
+  --lilac-ink: #25203d;
+  --deep: #25203d;
+  --deep-ink: #f4f2ff;
+  --font-sans:
+    "Plus Jakarta Sans", "Manrope", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    background: var(--bg);
+    color: var(--text);
+  }
+  * {
+    font-style: normal !important;
+    border-color: var(--border);
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 1ms !important;
+      transition-property: opacity !important;
+    }
+  }
+}
+
+/* §2 named text styles. Use these everywhere instead of ad hoc sizes. */
+@layer components {
+  .heading-1 {
+    @apply text-6xl font-normal;
+    letter-spacing: -0.035em;
+    line-height: 60px;
+  }
+  .heading-2 {
+    @apply text-5xl font-normal;
+    letter-spacing: -0.035em;
+    line-height: 48px;
+  }
+  .heading-3 {
+    @apply text-4xl font-normal;
+    letter-spacing: -0.035em;
+    line-height: 40px;
+  }
+  .heading-4 {
+    @apply text-3xl font-normal;
+    letter-spacing: -0.035em;
+    line-height: 36px;
+  }
+  .heading-5 {
+    @apply text-2xl font-normal;
+    letter-spacing: -0.035em;
+    line-height: 32px;
+  }
+  .heading-6 {
+    @apply text-xl font-normal;
+    letter-spacing: -0.035em;
+    line-height: 28px;
+  }
+  .title-1 {
+    @apply text-xl font-medium;
+    line-height: 28px;
+  }
+  .title-2 {
+    @apply text-lg font-medium;
+    line-height: 28px;
+  }
+  .title-3 {
+    @apply text-base font-medium;
+    line-height: 24px;
+  }
+  .title-4 {
+    @apply text-sm font-medium;
+    line-height: 20px;
+  }
+  .title-5 {
+    @apply text-xs font-medium;
+    line-height: 16px;
+  }
+  .body-1 {
+    @apply text-base font-semibold;
+    line-height: 24px;
+  }
+  .body-2 {
+    @apply text-base font-medium;
+    line-height: 24px;
+  }
+  .body-3 {
+    @apply text-base font-normal;
+    line-height: 24px;
+  }
+  .body-4 {
+    @apply text-sm font-semibold;
+    line-height: 20px;
+  }
+  .body-5 {
+    @apply text-sm font-medium;
+    line-height: 20px;
+  }
+  .body-6 {
+    @apply text-sm font-normal;
+    line-height: 20px;
+  }
+  .button-lg {
+    @apply text-lg font-semibold;
+    line-height: 28px;
+  }
+  .button-md {
+    @apply text-base font-semibold;
+    line-height: 24px;
+  }
+  .button-sm {
+    @apply text-sm font-semibold;
+    line-height: 20px;
+  }
+  .button-xsm {
+    @apply text-xs font-semibold;
+    line-height: 16px;
+  }
+  .caption-1 {
+    @apply text-sm font-medium;
+    line-height: 20px;
+  }
+  .caption-2 {
+    @apply text-sm font-normal;
+    line-height: 20px;
+  }
+  .caption-3 {
+    @apply text-xs font-semibold;
+    line-height: 16px;
+  }
+  .caption-4 {
+    @apply text-xs font-medium;
+    line-height: 16px;
+  }
+  .caption-5 {
+    @apply text-xs font-normal;
+    line-height: 16px;
+  }
+  .mono-data {
+    @apply font-mono text-sm font-medium;
+    line-height: 20px;
+    font-variant-numeric: tabular-nums;
+  }
+  .hero-gradient {
+    color: var(--text);
+  }
+  .card {
+    @apply rounded-2xl border border-border bg-surface;
+    box-shadow: 0 1px 2px rgba(16, 41, 45, 0.04);
+  }
+  /* Page enter, as in the templates: a short fade up out of a blur. */
+  .view-in {
+    animation: view-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  @keyframes view-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+      filter: blur(4px);
+    }
+  }
+  .kicker {
+    @apply text-xs;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .tone-muted {
+    color: var(--text-muted);
+    background: color-mix(in srgb, var(--text-muted) 12%, transparent);
+  }
+  .tone-info {
+    color: var(--info);
+    background: color-mix(in srgb, var(--info) 12%, transparent);
+  }
+  .tone-accent {
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+  .tone-warning {
+    color: var(--warning);
+    background: color-mix(in srgb, var(--warning) 12%, transparent);
+  }
+  .tone-success {
+    color: var(--success);
+    background: color-mix(in srgb, var(--success) 12%, transparent);
+  }
+  .tone-danger {
+    color: var(--danger);
+    background: color-mix(in srgb, var(--danger) 12%, transparent);
+  }
+  .tone-ai {
+    color: var(--ai);
+    background: color-mix(in srgb, var(--ai) 12%, transparent);
+  }
+  .checkbox {
+    accent-color: var(--accent);
+  }
+  .bar {
+    transition: width 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .skeleton {
+    @apply animate-pulse rounded-lg bg-surface-hover;
+  }
+  .press {
+    @apply transition-transform duration-300;
+  }
+  .press:active {
+    transform: scale(0.98);
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition:
+      opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+.maplibregl-ctrl-attrib {
+  font-size: 11px;
+}
+
+/* Live map markers interpolate position over 5 s (transform only, base curve). */
+.map-agent {
+  transition: transform 5000ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes drawer-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.drawer[data-state="open"] {
+  animation: drawer-in 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.toast {
+  animation: toast-in 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .map-agent {
+    transition: none;
+  }
+  .drawer[data-state="open"],
+  .toast {
+    animation: none;
+  }
+}
+
+/* Light only: the dark logo is never shown. */
+.logo-dark {
+  display: none;
+}
+
+/* Tagline reveal (10 §9): words move from 30% to full opacity in reading order. */
+.tagline-word {
+  opacity: 0.3;
+  transition: opacity 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tagline-word.on {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tagline-word {
+    opacity: 1;
+    transition: none;
+  }
+}
+.measure {
+  max-width: 680px;
+}
+.heat-cell {
+  transition: background-color 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.agent-base {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* Chip text is darkened so it keeps 4.5:1 on its tinted background (WCAG AA, 12 §6). */
+.tone-muted {
+  color: color-mix(in srgb, var(--text-muted) 72%, #000000);
+}
+.tone-info {
+  color: color-mix(in srgb, var(--info) 72%, #000000);
+}
+.tone-accent {
+  color: color-mix(in srgb, var(--accent) 72%, #000000);
+}
+.tone-warning {
+  color: color-mix(in srgb, var(--warning) 60%, #000000);
+}
+.tone-success {
+  color: color-mix(in srgb, var(--success) 72%, #000000);
+}
+.tone-danger {
+  color: color-mix(in srgb, var(--danger) 72%, #000000);
+}
+.tone-ai {
+  color: color-mix(in srgb, var(--ai) 72%, #000000);
+}
+
+/* Shell, after the Teal Treasury dashboard: a soft sidebar, the active item as a white card. */
+.shell-side {
+  background: color-mix(in srgb, var(--bg) 70%, var(--surface));
+}
+.side-on {
+  background: var(--surface);
+  box-shadow:
+    0 1px 2px rgba(16, 41, 45, 0.08),
+    0 0 0 1px var(--border);
+}
+.shell-head {
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: saturate(1.4) blur(14px);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+}
+
+/* Button lift, as in the templates. */
+.btn-lift:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -14px var(--accent);
+}
+.btn-lift:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Handshake intro: hands slide in, shake twice, dissolve into the SAARVYN mark. */
+.hs {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  overflow: hidden;
+  cursor: pointer;
+}
+.hs-glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(1100px, 130vw);
+  height: 700px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--lilac) 75%, transparent), transparent);
+  opacity: 0.8;
+  pointer-events: none;
+}
+.hs-stage {
+  position: relative;
+  width: min(760px, 94vw);
+  aspect-ratio: 738 / 414;
+}
+.hs-hands {
+  position: absolute;
+  inset: 0;
+  animation:
+    hs-shake 0.62s cubic-bezier(0.45, 0, 0.55, 1) 0.9s,
+    hs-dissolve 0.6s cubic-bezier(0.4, 0, 0.2, 1) 1.55s forwards;
+}
+.hs-hand {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+.hs-left {
+  clip-path: inset(0 44.4% 0 0);
+  animation: hs-from-left 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hs-right {
+  clip-path: inset(0 0 0 55%);
+  animation: hs-from-right 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes hs-from-left {
+  from {
+    transform: translateX(-62vw) rotate(-5deg);
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+}
+@keyframes hs-from-right {
+  from {
+    transform: translateX(62vw) rotate(5deg);
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+}
+@keyframes hs-shake {
+  25% {
+    transform: translateY(-14px) rotate(-1.2deg);
+  }
+  50% {
+    transform: translateY(10px) rotate(0.8deg);
+  }
+  75% {
+    transform: translateY(-8px) rotate(-0.6deg);
+  }
+}
+@keyframes hs-dissolve {
+  to {
+    opacity: 0;
+    transform: scale(0.82);
+    filter: blur(12px);
+  }
+}
+.hs-brand {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  opacity: 0;
+  animation: hs-brand 0.75s cubic-bezier(0.22, 1, 0.36, 1) 1.65s forwards;
+}
+@keyframes hs-brand {
+  from {
+    opacity: 0;
+    transform: scale(0.55);
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+.hs-mark {
+  border-radius: 20px;
+  box-shadow: 0 24px 50px -24px var(--deep);
+}
+.hs-word {
+  font-size: clamp(34px, 5vw, 52px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-weight: 400;
+  color: var(--text);
+}
+.hs-tag {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.hs-out {
+  animation: hs-lift 0.45s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+@keyframes hs-lift {
+  to {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+.hs-bar {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  gap: 8px;
+}
+.hs-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+  color: var(--text-muted);
+  font-size: 12.5px;
+  backdrop-filter: blur(8px);
+}
+.hs-btn:hover {
+  color: var(--text);
+}
+.hs-reduced .hs-hands {
+  display: none;
+}
+.hs-reduced .hs-brand {
+  animation: none;
+  opacity: 1;
+}
+
+/* Route canvas: the agent's live dot breathes gently. */
+@keyframes rc-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.18; }
+  50% { transform: scale(1.5); opacity: 0.05; }
+}
+.rc-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rc-pulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rc-pulse { animation: none; }
+}
+
+/* Inner website pages: the Lilac Meadow hero colours as a soft band behind the content. */
+.site-band {
+  background: linear-gradient(180deg, #c3bdf0 0%, #dcd8f7 38%, #eeecfa 70%, var(--bg) 100%);
+  min-height: 70vh;
+}
+.site-foot {
+  background: linear-gradient(180deg, #e6e3fa 0%, #f3f2fb 100%);
+}
+
+/* Teal Treasury details: sidebar section labels and the live pill in the header. */
+.side-label {
+  font-size: 10.5px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 14px 12px 6px;
+}
+.live-pill {
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--success) 10%, transparent);
+  color: color-mix(in srgb, var(--success) 72%, #000);
+  font-size: 11px;
+}
+.live-pill i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: live-pulse 1.8s ease-in-out infinite;
+}
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .live-pill i { animation: none; }
+}

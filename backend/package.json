@@ -1,0 +1,49 @@
+{
+  "name": "@saarvyn/backend",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "description": "SAARVYN API: Express, MongoDB (Mongoose), Redis, Socket.IO and background jobs.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "dev": "node --watch src/main.js",
+    "worker": "node src/worker.js",
+    "test": "vitest run",
+    "seed:demo": "node src/seed/cli.js demo",
+    "seed:base": "node src/seed/cli.js base"
+  },
+  "dependencies": {
+    "@react-email/components": "^0.5.0",
+    "@react-email/render": "^1.2.0",
+    "@saarvyn/shared": "*",
+    "@socket.io/redis-adapter": "^8.3.0",
+    "argon2": "^0.44.0",
+    "bullmq": "^5.58.0",
+    "bwip-js": "^4.7.0",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "ioredis": "^5.7.0",
+    "jose": "^6.1.0",
+    "mongoose": "^8.18.0",
+    "multer": "^2.0.2",
+    "nodemailer": "^6.10.1",
+    "pdfkit": "^0.17.2",
+    "pino": "^9.9.0",
+    "qrcode": "^1.5.4",
+    "rate-limiter-flexible": "^7.3.0",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "sharp": "^0.34.3",
+    "socket.io": "^4.8.1",
+    "swagger-ui-express": "^5.0.1",
+    "zod": "^3.25.76",
+    "zod-to-json-schema": "^3.24.6"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.1",
+    "supertest": "^7.1.4",
+    "vitest": "^3.2.4"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "common": {
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "track": "Track a parcel",
+    "bookDemo": "Book a partner demo",
+    "retry": "Try again",
+    "save": "Save",
+    "cancel": "Cancel",
+    "simulated": "Simulated data"
+  },
+  "login": {
+    "title": "Sign in to SAARVYN",
+    "identifier": "Username or email",
+    "password": "Password",
+    "submit": "Sign in",
+    "magic": "Email me a sign in link",
+    "forgot": "Forgot password",
+    "tryAs": "Try as",
+    "tryAsHelp": "Demo mode. Each button signs you in as a seeded account."
+  },
+  "landing": {
+    "headline1": "Customers choose the hour.",
+    "headline2": "We deliver inside it.",
+    "sub": "SAARVYN runs your last mile in Hyderabad and Bengaluru. Customers pick a three hour window the day before, and our own AI plans capacity, agents and routes so the parcel arrives on the first attempt, verified by OTP."
+  },
+  "errors": {
+    "notFound": "We could not find that page",
+    "server": "Something went wrong on our side"
+  }
+}

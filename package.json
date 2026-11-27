@@ -1,0 +1,38 @@
+{
+  "name": "saarvyn",
+  "version": "2.1.0",
+  "private": true,
+  "description": "SAARVYN: AI powered last mile delivery platform (MongoDB, Express, React, Node, Python AI engine).",
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "backend",
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "docker compose -f infra/docker-compose.yml --env-file .env up -d --build",
+    "stop": "docker compose -f infra/docker-compose.yml --env-file .env stop",
+    "dev": "node infra/scripts/dev.mjs",
+    "seed:demo": "npm run seed:demo -w backend",
+    "seed:base": "npm run seed:base -w backend",
+    "test": "npm run test -w shared && npm run test -w frontend && npm run test -w backend",
+    "test:ai": "cd ai && uv run pytest -q",
+    "test:e2e": "npm run e2e -w frontend",
+    "build": "npm run build -w frontend",
+    "lint": "eslint . && node infra/scripts/copy-lint.mjs",
+    "format": "prettier --write .",
+    "data:generate": "cd ai && uv run python -m sie.datagen --seed 2026 --days 90 --anchor today --out ../data/seed",
+    "osrm:prepare": "bash infra/osrm/prepare.sh"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "eslint": "^9.39.0",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^16.4.0",
+    "prettier": "^3.6.2"
+  }
+}

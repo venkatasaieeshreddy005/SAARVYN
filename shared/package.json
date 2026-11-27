@@ -1,0 +1,22 @@
+{
+  "name": "@saarvyn/shared",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Words every app shares: roles, statuses, the parcel state machine, permissions, IDs and input checks.",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "contracts:export": "node scripts/export-contracts.mjs"
+  },
+  "dependencies": {
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "vitest": "^3.2.4",
+    "zod-to-json-schema": "^3.24.6"
+  }
+}

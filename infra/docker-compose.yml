@@ -1,0 +1,156 @@
+# SAARVYN on your computer. One command starts everything:
+#   docker compose -f infra/docker-compose.yml --env-file .env up -d --build
+# (or double click START-WINDOWS.bat). Then open http://localhost:3000.
+#
+#   browser ──> frontend (nginx, port 3000) ──> backend (Express, 4000) ──> mongo, redis, ai (Python, 8000), mailpit
+#
+# `npm run dev` uses only mongo, redis, mailpit and ai from this file and runs the backend and website natively.
+name: saarvyn
+services:
+  mongo:
+    image: mongo:7
+    command: ["--replSet", "rs0", "--bind_ip_all"]
+    ports: ["27017:27017"]
+    volumes:
+      - mongo-data:/data/db
+      - ./mongo/init-replica.sh:/docker-entrypoint-initdb.d/init-replica.sh:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "try { rs.status().ok } catch (e) { rs.initiate({_id:'rs0',members:[{_id:0,host:'localhost:27017'}]}).ok }"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+      start_period: 10s
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports: ["6379:6379"]
+    volumes: [redis-data:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+
+  mailpit:
+    image: axllent/mailpit
+    ports: ["8025:8025", "1025:1025"]
+    # Emails survive restarts (kept on a volume); the newest 5000 are kept.
+    environment:
+      MP_DATABASE: /data/mailpit.db
+      MP_MAX_MESSAGES: "5000"
+    volumes:
+      - mail-data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8025/livez"]
+      interval: 10s
+      retries: 10
+    restart: unless-stopped
+
+  osrm:
+    image: osrm/osrm-backend
+    profiles: ["osrm"]
+    command: ["osrm-routed", "--algorithm", "mld", "/data/south.osrm"]
+    ports: ["5000:5000"]
+    volumes: [./osrm/data:/data]
+
+  # AI engine (SIE, Python). Trained models persist in the models volume.
+  ai:
+    image: saarvyn/ai:local
+    build: { context: .., dockerfile: ai/Dockerfile }
+    environment:
+      SIE_KEY: ${SIE_KEY}
+      OSRM_URL: http://osrm:5000
+      REDIS_URL: redis://redis:6379
+      HF_TOKEN: ${HF_TOKEN:-}
+      HF_MODEL_REPO: ${HF_MODEL_REPO:-}
+      MODELS_DIR: /app/models
+    volumes: [models:/app/models, data:/app/data]
+    ports: ["8000:8000"]
+    depends_on: { redis: { condition: service_healthy } }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,os;urllib.request.urlopen(urllib.request.Request('http://localhost:8000/sie/v1/health',headers={'X-SIE-Key':os.environ['SIE_KEY']}))"]
+      interval: 10s
+      retries: 30
+      start_period: 20s
+    restart: unless-stopped
+
+  # One time: 90 days of simulated history for the demo (skipped when it already exists).
+  datagen:
+    image: saarvyn/ai:local
+    depends_on: { ai: { condition: service_started } }
+    volumes: [data:/app/data]
+    command: ["sh", "-c", "test -f /app/data/meta.json || python -m sie.datagen --seed 2026 --days 90 --anchor today --out /app/data"]
+    restart: "no"
+
+  # Backend: API, background jobs, realtime and the live simulator in one process.
+  backend:
+    image: saarvyn/backend:local
+    build: { context: .., dockerfile: backend/Dockerfile }
+    env_file: ../.env
+    environment:
+      NODE_ENV: development
+      MONGO_URI: mongodb://mongo:27017/saarvyn?replicaSet=rs0&directConnection=true
+      REDIS_URL: redis://redis:6379
+      SIE_URL: http://ai:8000
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      OSRM_URL: http://osrm:5000
+      STORAGE_DIR: /app/storage
+      DATA_DIR: /app/data
+      API_INTERNAL_URL: http://localhost:4000
+      WEB_ORIGIN: http://localhost:3000
+      RUN_WORKER: "true"
+      RUN_SCHEDULERS: "true"
+    ports: ["4000:4000"]
+    volumes: [storage:/app/storage, data:/app/data]
+    depends_on:
+      mongo: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      mailpit: { condition: service_started }
+      ai: { condition: service_started }
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:4000/api/v1/health').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 5s
+      retries: 60
+      start_period: 15s
+    restart: unless-stopped
+
+  # Loads the demo data when the database is empty or was seeded on an earlier day, then exits.
+  seed:
+    image: saarvyn/backend:local
+    env_file: ../.env
+    environment:
+      NODE_ENV: development
+      MONGO_URI: mongodb://mongo:27017/saarvyn?replicaSet=rs0&directConnection=true
+      REDIS_URL: redis://redis:6379
+      SIE_URL: http://ai:8000
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      STORAGE_DIR: /app/storage
+      DATA_DIR: /app/data
+      WEB_ORIGIN: http://localhost:3000
+    volumes: [storage:/app/storage, data:/app/data]
+    command: ["node", "backend/src/seed/cli.js", "demo-auto"]
+    depends_on:
+      backend: { condition: service_healthy }
+      datagen: { condition: service_completed_successfully }
+    restart: "no"
+
+  # Website (nginx): http://localhost:3000. Forwards /api, /partner-api and /socket.io to the backend.
+  frontend:
+    image: saarvyn/frontend:local
+    build: { context: .., dockerfile: frontend/Dockerfile }
+    ports: ["3000:80"]
+    depends_on:
+      backend: { condition: service_healthy }
+    restart: unless-stopped
+
+volumes:
+  mongo-data:
+  mail-data:
+  redis-data:
+  storage:
+  models:
+  data:
